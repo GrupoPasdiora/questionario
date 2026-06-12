@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico | Treinamento de Atendimento Memorável</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --wine:#7d2036;
+      --wine-deep:#56182a;
+      --wine-black:#34101b;
+      --rose:#b76478;
+      --nude:#f2e7df;
+      --ivory:#fffaf6;
+      --champagne:#ead7bd;
+      --gold:#c8a56a;
+      --gold-deep:#a78345;
+      --taupe:#8d7a73;
+      --ink:#302625;
+      --muted:#6d5e59;
+      --glass:rgba(255,255,255,.76);
+      --stroke:rgba(125,32,54,.13);
+      --shadow:0 24px 64px rgba(86,24,42,.15);
+      --radius:28px;
+    }
+
+    *{box-sizing:border-box}
+
+    html{scroll-behavior:smooth}
+
+    body{
+      margin:0;
+      font-family:"Manrope",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--ink);
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(200,165,106,.22), transparent 28%),
+        radial-gradient(circle at 88% 16%, rgba(125,32,54,.14), transparent 30%),
+        radial-gradient(circle at 80% 88%, rgba(183,100,120,.14), transparent 30%),
+        linear-gradient(135deg,#fffaf6 0%,#f5ebe4 52%,#efe2d8 100%);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-1;
+      background-image:
+        linear-gradient(rgba(200,165,106,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,165,106,.045) 1px, transparent 1px);
+      background-size:36px 36px;
+      mask-image:radial-gradient(circle at center, black, transparent 84%);
+    }
+
+    button,input,textarea{font:inherit}
+
+    .page{
+      max-width:1180px;
+      margin:0 auto;
+      padding:24px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:16px 0 28px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .brand-mark{
+      width:48px;
+      height:48px;
+      border-radius:17px;
+      display:grid;
+      place-items:center;
+      color:white;
+      background:
+        radial-gradient(circle at 30% 22%, rgba(255,255,255,.32), transparent 28%),
+        linear-gradient(135deg,var(--wine),var(--wine-deep));
+      box-shadow:0 16px 36px rgba(86,24,42,.24);
+      border:1px solid rgba(255,255,255,.24);
+      font-size:22px;
+    }
+
+    .brand-title{
+      font-family:"Cormorant Garamond",serif;
+      color:var(--wine-deep);
+      font-size:34px;
+      line-height:.9;
+      font-weight:600;
+      letter-spacing:.01em;
+    }
+
+    .brand-sub{
+      margin-top:5px;
+      color:var(--taupe);
+      font-size:12px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+    }
+
+    .pill{
+      border:1px solid rgba(200,165,106,.3);
+      background:rgba(255,255,255,.62);
+      color:var(--taupe);
+      border-radius:999px;
+      padding:11px 15px;
+      font-size:13px;
+      backdrop-filter:blur(14px);
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:1.04fr .96fr;
+      gap:28px;
+      align-items:stretch;
+      padding:12px 0 34px;
+    }
+
+    .glass{
+      background:linear-gradient(180deg,rgba(255,255,255,.84),rgba(255,255,255,.66));
+      border:1px solid var(--stroke);
+      border-radius:calc(var(--radius) + 8px);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+    }
+
+    .hero-card{
+      padding:clamp(28px,5vw,60px);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      right:-96px;
+      top:-96px;
+      width:270px;
+      height:270px;
+      border-radius:50%;
+      background:radial-gradient(circle at center, rgba(200,165,106,.34), transparent 68%);
+    }
+
+    .eyebrow{
+      width:max-content;
+      max-width:100%;
+      color:var(--wine);
+      background:rgba(125,32,54,.06);
+      border:1px solid rgba(200,165,106,.26);
+      border-radius:999px;
+      padding:9px 14px;
+      margin-bottom:18px;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.13em;
+      text-transform:uppercase;
+    }
+
+    h1,h2,h3{
+      font-family:"Cormorant Garamond",serif;
+      color:var(--wine-deep);
+      font-weight:500;
+      letter-spacing:.01em;
+      margin:0;
+    }
+
+    h1{
+      font-size:clamp(46px,7vw,82px);
+      line-height:.88;
+      position:relative;
+      z-index:1;
+    }
+
+    .lead{
+      margin:24px 0 30px;
+      max-width:720px;
+      color:var(--muted);
+      font-size:clamp(16px,2.2vw,19px);
+      line-height:1.72;
+      position:relative;
+      z-index:1;
+    }
+
+    .hero-actions,.result-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      position:relative;
+      z-index:1;
+    }
+
+    .btn{
+      min-height:52px;
+      padding:15px 22px;
+      border-radius:999px;
+      border:0;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      cursor:pointer;
+      font-weight:800;
+      letter-spacing:.01em;
+      transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+
+    .btn:hover{transform:translateY(-2px)}
+    .btn:active{transform:translateY(1px) scale(.99)}
+    .btn:disabled{opacity:.46;cursor:not-allowed;transform:none}
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--wine),var(--wine-deep));
+      color:white;
+      box-shadow:0 18px 38px rgba(86,24,42,.23);
+    }
+
+    .btn-secondary{
+      background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,255,255,.76));
+      color:var(--wine-deep);
+      border:1px solid rgba(200,165,106,.34);
+    }
+
+    .btn-ghost{
+      background:transparent;
+      color:var(--wine);
+      border:1px dashed rgba(200,165,106,.48);
+    }
+
+    .preview-card{
+      padding:28px;
+      min-height:520px;
+      display:grid;
+      align-content:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .preview-card::before{
+      content:"";
+      position:absolute;
+      inset:28px;
+      border-radius:32px;
+      background:
+        linear-gradient(135deg, rgba(86,24,42,.88), rgba(125,32,54,.76)),
+        radial-gradient(circle at 30% 20%, rgba(200,165,106,.34), transparent 34%);
+      opacity:.96;
+    }
+
+    .preview-inner{
+      position:relative;
+      z-index:1;
+      color:white;
+      padding:28px;
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:28px;
+      background:rgba(255,255,255,.08);
+      backdrop-filter:blur(10px);
+    }
+
+    .preview-inner h2{
+      color:white;
+      font-size:clamp(42px,5vw,62px);
+      line-height:.9;
+      margin-bottom:16px;
+    }
+
+    .preview-inner p{
+      color:rgba(255,255,255,.82);
+      line-height:1.72;
+      margin:0 0 20px;
+    }
+
+    .metric-list{
+      display:grid;
+      gap:12px;
+      margin-top:22px;
+    }
+
+    .metric{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:14px;
+      border-radius:18px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.15);
+    }
+
+    .metric span{
+      width:31px;
+      height:31px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+      background:rgba(200,165,106,.22);
+      color:var(--champagne);
+      font-weight:900;
+    }
+
+    .section{
+      display:none;
+      padding-bottom:54px;
+    }
+
+    .section.active{
+      display:block;
+      animation:rise .42s ease both;
+    }
+
+    @keyframes rise{
+      from{opacity:0;transform:translateY(12px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .form-shell{
+      display:grid;
+      grid-template-columns:.82fr 1.18fr;
+      gap:24px;
+      align-items:start;
+      margin-top:10px;
+    }
+
+    .side-panel{
+      padding:24px;
+      position:sticky;
+      top:18px;
+    }
+
+    .side-panel h2{
+      font-size:40px;
+      line-height:.92;
+      margin-bottom:12px;
+    }
+
+    .progress-wrap{margin:20px 0 24px}
+
+    .progress-label{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:9px;
+      color:var(--taupe);
+      font-size:13px;
+      font-weight:800;
+    }
+
+    .progress{
+      height:12px;
+      border-radius:999px;
+      background:rgba(125,32,54,.08);
+      overflow:hidden;
+      border:1px solid rgba(200,165,106,.18);
+    }
+
+    .progress-bar{
+      height:100%;
+      width:0%;
+      border-radius:inherit;
+      background:linear-gradient(90deg,var(--wine),var(--gold));
+      transition:width .35s ease;
+    }
+
+    .tiny{
+      color:var(--taupe);
+      line-height:1.6;
+      font-size:13px;
+    }
+
+    .question-card{
+      min-height:620px;
+      padding:clamp(24px,4vw,42px);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .question-card::before{
+      content:"";
+      position:absolute;
+      right:-100px;
+      top:-100px;
+      width:240px;
+      height:240px;
+      border-radius:50%;
+      background:radial-gradient(circle at center, rgba(200,165,106,.22), transparent 70%);
+    }
+
+    .step-label{
+      color:var(--gold-deep);
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      margin-bottom:14px;
+      position:relative;
+    }
+
+    .question-title{
+      font-size:clamp(38px,5vw,58px);
+      line-height:.92;
+      margin-bottom:12px;
+      position:relative;
+    }
+
+    .question-help{
+      margin:0 0 26px;
+      color:var(--muted);
+      line-height:1.72;
+      font-size:15px;
+      position:relative;
+    }
+
+    .field-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+      position:relative;
+      z-index:1;
+    }
+
+    .field{
+      display:grid;
+      gap:8px;
+    }
+
+    .field.full{grid-column:1/-1}
+
+    .field label{
+      color:var(--muted);
+      font-size:13px;
+      font-weight:800;
+    }
+
+    .field input,.field textarea{
+      width:100%;
+      outline:none;
+      border:1px solid rgba(125,32,54,.13);
+      background:rgba(255,255,255,.82);
+      border-radius:18px;
+      padding:15px 16px;
+      color:var(--ink);
+      transition:border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .field textarea{
+      min-height:118px;
+      resize:vertical;
+      line-height:1.6;
+    }
+
+    .field input:focus,.field textarea:focus{
+      border-color:rgba(200,165,106,.58);
+      box-shadow:0 0 0 4px rgba(200,165,106,.12);
+    }
+
+    .options{
+      display:grid;
+      gap:12px;
+      position:relative;
+      z-index:1;
+    }
+
+    .option{
+      width:100%;
+      text-align:left;
+      cursor:pointer;
+      border:1px solid rgba(125,32,54,.11);
+      background:rgba(255,255,255,.82);
+      border-radius:20px;
+      padding:16px 17px;
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      transition:transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+
+    .option:hover{
+      transform:translateY(-2px);
+      border-color:rgba(200,165,106,.48);
+      box-shadow:0 12px 28px rgba(80,34,46,.08);
+    }
+
+    .option.selected{
+      background:linear-gradient(135deg,rgba(125,32,54,.07),rgba(200,165,106,.09));
+      border-color:rgba(200,165,106,.52);
+      box-shadow:inset 0 0 0 1px rgba(200,165,106,.24);
+    }
+
+    .option.multi.selected::after{
+      content:"Selecionado";
+      margin-left:auto;
+      align-self:center;
+      color:var(--wine);
+      font-size:12px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    .option-letter{
+      width:32px;
+      height:32px;
+      border-radius:11px;
+      flex:0 0 auto;
+      display:grid;
+      place-items:center;
+      background:rgba(200,165,106,.18);
+      color:var(--wine-deep);
+      font-family:"Cormorant Garamond",serif;
+      font-size:19px;
+      font-weight:700;
+      margin-top:1px;
+    }
+
+    .option-title{
+      display:block;
+      color:var(--ink);
+      font-weight:800;
+      line-height:1.42;
+    }
+
+    .option-note{
+      display:block;
+      margin-top:3px;
+      color:var(--taupe);
+      font-size:13px;
+      line-height:1.45;
+    }
+
+    .nav-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-top:28px;
+      position:relative;
+      z-index:1;
+    }
+
+    .selection-warning{
+      margin-top:14px;
+      color:var(--wine);
+      font-size:13px;
+      font-weight:800;
+    }
+
+    .result-layout{
+      display:grid;
+      grid-template-columns:1fr .95fr;
+      gap:24px;
+      align-items:start;
+      margin-top:10px;
+    }
+
+    .result-card{
+      padding:clamp(24px,4vw,42px);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .result-card h2{
+      font-size:clamp(42px,5vw,64px);
+      line-height:.9;
+      margin-bottom:14px;
+    }
+
+    .result-card p{
+      color:var(--muted);
+      line-height:1.72;
+    }
+
+    .summary-box{
+      background:linear-gradient(135deg, rgba(200,165,106,.13), rgba(125,32,54,.05));
+      border:1px solid rgba(200,165,106,.28);
+      border-radius:22px;
+      padding:18px;
+      margin:20px 0;
+      color:var(--wine-deep);
+      line-height:1.68;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:16px;
+    }
+
+    .chip{
+      border-radius:999px;
+      padding:9px 12px;
+      background:rgba(125,32,54,.07);
+      border:1px solid rgba(200,165,106,.26);
+      color:var(--wine-deep);
+      font-size:13px;
+      font-weight:800;
+    }
+
+    .admin-panel{
+      display:none;
+      margin-top:24px;
+    }
+
+    .admin-panel.active{
+      display:block;
+      animation:rise .35s ease both;
+    }
+
+    .table-wrap{
+      overflow:auto;
+      border-radius:22px;
+      border:1px solid rgba(125,32,54,.12);
+      background:rgba(255,255,255,.62);
+      margin-top:16px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:960px;
+      font-size:13px;
+    }
+
+    th,td{
+      padding:13px 14px;
+      border-bottom:1px solid rgba(125,32,54,.09);
+      text-align:left;
+      vertical-align:top;
+    }
+
+    th{
+      color:var(--wine-deep);
+      background:rgba(200,165,106,.12);
+      font-weight:900;
+      white-space:nowrap;
+    }
+
+    td{
+      color:var(--muted);
+      line-height:1.45;
+    }
+
+    .footer-note{
+      padding:28px 10px 34px;
+      text-align:center;
+      color:var(--taupe);
+      font-size:13px;
+      line-height:1.6;
+    }
+
+    @media(max-width:940px){
+      .hero,.form-shell,.result-layout{
+        grid-template-columns:1fr;
+      }
+
+      .side-panel{position:static}
+      .preview-card{min-height:440px}
+    }
+
+    @media(max-width:560px){
+      .page{padding:16px}
+      .topbar{align-items:flex-start;flex-direction:column}
+      .field-grid{grid-template-columns:1fr}
+      .nav-row{flex-direction:column;align-items:stretch}
+      .btn{width:100%}
+      .brand-title{font-size:30px}
+      .pill{width:100%}
+      .option{padding:15px}
+    }
+
+    @media print{
+      body{background:white}
+      .topbar,.hero,.section:not(#resultSection),.result-actions,.footer-note,.admin-panel{display:none!important}
+      #resultSection{display:block!important}
+      .result-layout{grid-template-columns:1fr}
+      .glass{box-shadow:none;border:1px solid #ddd}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div>
+          <div class="brand-title">Diagnóstico de Atendimento</div>
+          <div class="brand-sub">experiência memorável</div>
+        </div>
+      </div>
+      <div class="pill">Antes do treinamento, um diagnóstico das suas dores</div>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="glass hero-card">
+        <div class="eyebrow">Para a dona da empresa responder</div>
+        <h1>Antes de treinar sua equipe, vamos entender suas dores.</h1>
+        <p class="lead">
+          Este diagnóstico foi criado para entender, de forma simples e objetiva, onde sua equipe mais precisa evoluir no atendimento. A partir das suas respostas, o treinamento será direcionado para as dores reais da empresa, não para uma aula genérica.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="startForm()">Responder diagnóstico</button>
+          <button class="btn btn-secondary" onclick="openAdmin()">Área da treinadora</button>
+        </div>
+      </div>
+
+      <div class="glass preview-card">
+        <div class="preview-inner">
+          <div class="eyebrow" style="background:rgba(255,255,255,.12);color:var(--champagne);border-color:rgba(255,255,255,.18)">Treinamento mensal</div>
+          <h2>Suas dores mostram o caminho do treinamento.</h2>
+          <p>
+            Em poucos minutos, você mostra o que mais trava sua equipe hoje. Assim, o treinamento nasce da realidade da empresa: atendimento, postura, escuta, venda, WhatsApp, pós-venda ou recompra.
+          </p>
+
+          <div class="metric-list">
+            <div class="metric"><span>1</span><div><strong>Experiência desejada</strong><br>Como a empresa quer que a cliente se sinta.</div></div>
+            <div class="metric"><span>2</span><div><strong>Maior falha do atendimento</strong><br>Onde a equipe perde conexão e oportunidade.</div></div>
+            <div class="metric"><span>3</span><div><strong>Comportamento atual</strong><br>O que acontece hoje na prática.</div></div>
+            <div class="metric"><span>4</span><div><strong>Habilidade final</strong><br>O que a vendedora precisa sair pronta para fazer.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="formSection">
+      <div class="form-shell">
+        <aside class="glass side-panel">
+          <div class="eyebrow">Progresso</div>
+          <h2>Diagnóstico da equipe</h2>
+          <p class="tiny">
+            A dona responde em poucos minutos. No final, o sistema gera um resumo para a treinadora e salva a resposta no painel local.
+          </p>
+
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span id="progressText">Dados iniciais</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+          </div>
+
+          <p class="tiny">
+            Nesta versão, as respostas ficam salvas no navegador. Para produção, conecte a Supabase, Google Sheets, Airtable ou webhook.
+          </p>
+        </aside>
+
+        <article class="glass question-card" id="questionCard"></article>
+      </div>
+    </section>
+
+    <section class="section" id="resultSection">
+      <div class="result-layout">
+        <div class="glass result-card">
+          <div class="eyebrow">Resumo para a treinadora</div>
+          <h2 id="resultTitle">Diagnóstico enviado</h2>
+          <p id="resultIntro"></p>
+
+          <div class="summary-box" id="summaryBox"></div>
+
+          <div class="chips" id="chipsBox"></div>
+
+          <div class="result-actions" style="margin-top:22px">
+            <button class="btn btn-primary" onclick="sendWhatsApp()">Enviar resumo no WhatsApp</button>
+            <button class="btn btn-secondary" onclick="copySummary()">Copiar resumo</button>
+            <button class="btn btn-secondary" onclick="downloadJSON()">Baixar JSON</button>
+            <button class="btn btn-ghost" onclick="restart()">Novo diagnóstico</button>
+          </div>
+        </div>
+
+        <div class="glass result-card">
+          <div class="eyebrow">O que treinar primeiro</div>
+          <h2 id="trainingFocusTitle">Foco recomendado</h2>
+          <p id="trainingFocusText"></p>
+
+          <div class="summary-box">
+            <strong>Próximo passo sugerido:</strong><br>
+            Use este diagnóstico para montar o primeiro encontro do programa mensal. A resposta da pergunta 4 deve virar o exercício final do treinamento.
+          </div>
+
+          <button class="btn btn-secondary" onclick="openAdmin()" style="margin-top:8px">Ver respostas salvas</button>
+        </div>
+      </div>
+
+      <div class="glass result-card admin-panel" id="adminPanel">
+        <div class="eyebrow">Área da treinadora</div>
+        <h2>Respostas salvas neste navegador</h2>
+        <p>
+          Este painel mostra os diagnósticos salvos localmente. Para várias donas responderem de celulares diferentes e a treinadora ver tudo junto, conecte o formulário a uma base central.
+        </p>
+        <div class="result-actions" style="margin-top:14px">
+          <button class="btn btn-secondary" onclick="exportCSV()">Exportar CSV</button>
+          <button class="btn btn-secondary" onclick="exportAllJSON()">Exportar JSON</button>
+          <button class="btn btn-ghost" onclick="clearLocalResponses()">Limpar respostas locais</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Empresa</th>
+                <th>Responsável</th>
+                <th>WhatsApp</th>
+                <th>Experiência desejada</th>
+                <th>Falhas percebidas</th>
+                <th>Atendimento atual</th>
+                <th>Habilidade desejada</th>
+                <th>Observação</th>
+              </tr>
+            </thead>
+            <tbody id="responsesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Diagnóstico para personalizar treinamento de atendimento memorável. O foco é experiência, confiança, venda e recompra.
+    </footer>
+  </main>
+
+  <script>
+    /*
+      COMO SALVAR AS RESPOSTAS EM UMA BASE CENTRAL
+
+      Esta versão salva automaticamente no navegador usando localStorage.
+      Para produção, use uma das opções:
+      1. Supabase: cria uma tabela e preenche SUPABASE_URL e SUPABASE_ANON_KEY abaixo.
+      2. Google Sheets via Apps Script: substitui a função saveRemote().
+      3. Airtable, n8n, Make ou Formspree: envia o objeto "payload" para um webhook.
+
+      Exemplo de tabela Supabase:
+      create table diagnosticos_atendimento_memoravel (
+        id uuid primary key default gen_random_uuid(),
+        created_at timestamptz default now(),
+        empresa text,
+        responsavel text,
+        whatsapp text,
+        experiencia_desejada text,
+        falhas text[],
+        atendimento_atual text,
+        habilidade text,
+        habilidade_outro text,
+        observacao text,
+        foco_recomendado text,
+        resumo text
+      );
+
+      Para ambientes reais, prefira um endpoint seguro ou webhook com validação.
+    */
+
+    const TRAINER_WHATSAPP = "55SEUNUMEROAQUI"; 
+    const SUPABASE_URL = "";
+    const SUPABASE_ANON_KEY = "";
+    const STORAGE_KEY = "diagnosticos_atendimento_memoravel";
+
+    const steps = [
+      { type: "intro" },
+      {
+        key: "experienciaDesejada",
+        type: "single",
+        label: "Pergunta 1 de 4",
+        title: "Qual experiência você quer que a cliente sinta ao ser atendida?",
+        help: "Essa resposta define o tom do treinamento. Atendimento memorável não é só simpatia: é a sensação que fica depois da compra.",
+        options: [
+          { value:"Confiança", note:"A cliente sente que está em boas mãos e acredita na orientação." },
+          { value:"Acolhimento", note:"A cliente sente que foi ouvida, respeitada e bem recebida." },
+          { value:"Segurança técnica", note:"A cliente percebe domínio do produto e clareza na indicação." },
+          { value:"Desejo de comprar", note:"A cliente entende valor, benefício e vontade de levar." },
+          { value:"Exclusividade", note:"A cliente sente que o atendimento foi pensado para ela." },
+          { value:"Agilidade com qualidade", note:"A cliente é atendida rápido, mas sem parecer jogada ou ignorada." },
+          { value:"Vontade de voltar", note:"A cliente sai com sensação de cuidado e relacionamento." }
+        ]
+      },
+      {
+        key: "falhas",
+        type: "multi",
+        max: 3,
+        label: "Pergunta 2 de 4",
+        title: "Onde você sente que o atendimento da equipe mais falha hoje?",
+        help: "Escolha até 3. Esta pergunta mostra onde a experiência perde brilho e onde a venda escapa.",
+        options: [
+          { value:"Primeiro contato sem impacto" },
+          { value:"Pouca escuta antes de oferecer produto" },
+          { value:"Indicação sem diagnóstico" },
+          { value:"Explicação fraca sobre benefício e uso" },
+          { value:"Dificuldade em defender valor" },
+          { value:"Fechamento inseguro ou sem condução" },
+          { value:"WhatsApp frio, seco ou demorado" },
+          { value:"Falta de pós-venda" },
+          { value:"Falta de padrão: cada vendedora atende de um jeito" }
+        ]
+      },
+      {
+        key: "atendimentoAtual",
+        type: "single",
+        label: "Pergunta 3 de 4",
+        title: "Hoje, como sua equipe costuma atender?",
+        help: "Essa pergunta revela se falta método, postura, linguagem ou processo.",
+        options: [
+          { value:"Espera a cliente pedir e apenas responde", note:"Atendimento reativo. A equipe não conduz a experiência." },
+          { value:"É simpática, mas não aprofunda a necessidade", note:"Tem educação, mas falta diagnóstico." },
+          { value:"Oferece produtos, mas nem sempre explica valor", note:"A cliente vê preço antes de enxergar benefício." },
+          { value:"Sabe falar do produto, mas trava no fechamento", note:"Falta condução para transformar orientação em venda." },
+          { value:"Atende bem presencialmente, mas perde força no WhatsApp", note:"O canal digital precisa de roteiro e intenção." },
+          { value:"Tem bom relacionamento, mas falta constância no pós-venda", note:"A recompra fica ao acaso." },
+          { value:"Cada vendedora atende de um jeito", note:"Falta padrão de experiência e linguagem da marca." }
+        ]
+      },
+      {
+        key: "habilidade",
+        type: "singleWithOther",
+        label: "Pergunta 4 de 4",
+        title: "Que habilidade você deseja que sua vendedora saia dominando ao final do treinamento?",
+        help: "Esta é a pergunta mais importante. A resposta vira o exercício prático do treinamento.",
+        options: [
+          { value:"Receber a cliente com uma abordagem mais marcante" },
+          { value:"Fazer perguntas certas antes de indicar produtos" },
+          { value:"Indicar produtos com mais segurança e clareza" },
+          { value:"Explicar valor sem depender de desconto" },
+          { value:"Criar desejo sem empurrar produto" },
+          { value:"Fechar a venda com leveza e firmeza" },
+          { value:"Atender melhor pelo WhatsApp" },
+          { value:"Fazer pós-venda e estimular recompra" },
+          { value:"Transformar atendimento em relacionamento" },
+          { value:"Outra habilidade" }
+        ]
+      }
+    ];
+
+    const state = {
+      current: 0,
+      data: {
+        empresa: "",
+        responsavel: "",
+        whatsapp: "",
+        experienciaDesejada: "",
+        falhas: [],
+        atendimentoAtual: "",
+        habilidade: "",
+        habilidadeOutro: "",
+        observacao: ""
+      },
+      lastPayload: null
+    };
+
+    function startForm(){
+      document.getElementById("hero").style.display = "none";
+      document.getElementById("resultSection").classList.remove("active");
+      document.getElementById("formSection").classList.add("active");
+      state.current = 0;
+      renderStep();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    function renderStep(){
+      updateProgress();
+      const step = steps[state.current];
+      const card = document.getElementById("questionCard");
+
+      if(step.type === "intro"){
+        card.innerHTML = `
+          <div>
+            <div class="step-label">Dados iniciais</div>
+            <h2 class="question-title">Identifique a empresa antes das 4 perguntas.</h2>
+            <p class="question-help">
+              Esses campos não entram como pergunta estratégica. Eles servem para a treinadora saber de quem é a resposta.
+            </p>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="empresa">Nome da empresa</label>
+                <input id="empresa" placeholder="Ex.: Bella Cosméticos" value="${escapeHtml(state.data.empresa)}">
+              </div>
+              <div class="field">
+                <label for="responsavel">Nome da responsável</label>
+                <input id="responsavel" placeholder="Ex.: Mel" value="${escapeHtml(state.data.responsavel)}">
+              </div>
+              <div class="field">
+                <label for="whatsapp">WhatsApp</label>
+                <input id="whatsapp" placeholder="Ex.: 69 99999-9999" value="${escapeHtml(state.data.whatsapp)}">
+              </div>
+              <div class="field">
+                <label for="observacao">Observação rápida, opcional</label>
+                <input id="observacao" placeholder="Ex.: equipe com 8 vendedoras" value="${escapeHtml(state.data.observacao)}">
+              </div>
+            </div>
+          </div>
+
+          <div class="nav-row">
+            <span class="tiny">Depois de preencher, serão apenas 4 perguntas objetivas.</span>
+            <button class="btn btn-primary" onclick="nextStep()">Começar diagnóstico</button>
+          </div>
+        `;
+        return;
+      }
+
+      if(step.type === "single" || step.type === "singleWithOther"){
+        const selected = state.data[step.key] || "";
+        card.innerHTML = `
+          <div>
+            <div class="step-label">${step.label}</div>
+            <h2 class="question-title">${step.title}</h2>
+            <p class="question-help">${step.help}</p>
+            <div class="options">
+              ${step.options.map((opt, idx) => optionSingleMarkup(step, opt, idx, selected)).join("")}
+            </div>
+            ${step.type === "singleWithOther" && selected === "Outra habilidade" ? `
+              <div class="field" style="margin-top:16px;position:relative;z-index:1">
+                <label for="habilidadeOutro">Descreva a habilidade desejada</label>
+                <textarea id="habilidadeOutro" placeholder="Ex.: Quero que elas saibam conduzir uma cliente indecisa sem pressionar e sem perder a venda.">${escapeHtml(state.data.habilidadeOutro)}</textarea>
+              </div>
+            ` : ""}
+          </div>
+
+          <div class="nav-row">
+            <button class="btn btn-secondary" onclick="previousStep()">Voltar</button>
+            <button class="btn btn-primary" onclick="nextStep()" ${selected ? "" : "disabled"}>${state.current === steps.length - 1 ? "Finalizar diagnóstico" : "Próxima"}</button>
+          </div>
+        `;
+        return;
+      }
+
+      if(step.type === "multi"){
+        const selected = state.data[step.key] || [];
+        card.innerHTML = `
+          <div>
+            <div class="step-label">${step.label}</div>
+            <h2 class="question-title">${step.title}</h2>
+            <p class="question-help">${step.help}</p>
+            <div class="options">
+              ${step.options.map((opt, idx) => optionMultiMarkup(step, opt, idx, selected)).join("")}
+            </div>
+            ${selected.length >= step.max ? `<div class="selection-warning">Você selecionou o limite de ${step.max} opções.</div>` : ""}
+          </div>
+
+          <div class="nav-row">
+            <button class="btn btn-secondary" onclick="previousStep()">Voltar</button>
+            <button class="btn btn-primary" onclick="nextStep()" ${selected.length ? "" : "disabled"}>Próxima</button>
+          </div>
+        `;
+      }
+    }
+
+    function optionSingleMarkup(step, opt, idx, selected){
+      const letter = String.fromCharCode(65 + idx);
+      const active = selected === opt.value ? "selected" : "";
+      return `
+        <button class="option ${active}" onclick="selectSingle('${step.key}', '${encodeURIComponent(opt.value)}')">
+          <span class="option-letter">${letter}</span>
+          <span>
+            <span class="option-title">${escapeHtml(opt.value)}</span>
+            ${opt.note ? `<span class="option-note">${escapeHtml(opt.note)}</span>` : ""}
+          </span>
+        </button>
+      `;
+    }
+
+    function optionMultiMarkup(step, opt, idx, selected){
+      const letter = String.fromCharCode(65 + idx);
+      const active = selected.includes(opt.value) ? "selected" : "";
+      return `
+        <button class="option multi ${active}" onclick="toggleMulti('${step.key}', '${encodeURIComponent(opt.value)}', ${step.max})">
+          <span class="option-letter">${letter}</span>
+          <span>
+            <span class="option-title">${escapeHtml(opt.value)}</span>
+            ${opt.note ? `<span class="option-note">${escapeHtml(opt.note)}</span>` : ""}
+          </span>
+        </button>
+      `;
+    }
+
+    function selectSingle(key, encodedValue){
+      const value = decodeURIComponent(encodedValue);
+      state.data[key] = value;
+      if(key === "habilidade" && value !== "Outra habilidade"){
+        state.data.habilidadeOutro = "";
+      }
+      renderStep();
+    }
+
+    function toggleMulti(key, encodedValue, max){
+      const value = decodeURIComponent(encodedValue);
+      const arr = state.data[key] || [];
+      const exists = arr.includes(value);
+
+      if(exists){
+        state.data[key] = arr.filter(item => item !== value);
+      } else {
+        if(arr.length >= max) return;
+        state.data[key] = [...arr, value];
+      }
+
+      renderStep();
+    }
+
+    function nextStep(){
+      if(state.current === 0){
+        state.data.empresa = document.getElementById("empresa").value.trim();
+        state.data.responsavel = document.getElementById("responsavel").value.trim();
+        state.data.whatsapp = document.getElementById("whatsapp").value.trim();
+        state.data.observacao = document.getElementById("observacao").value.trim();
+      }
+
+      const step = steps[state.current];
+
+      if(step.type === "singleWithOther" && state.data.habilidade === "Outra habilidade"){
+        const field = document.getElementById("habilidadeOutro");
+        if(field) state.data.habilidadeOutro = field.value.trim();
+      }
+
+      if(state.current === steps.length - 1){
+        finish();
+        return;
+      }
+
+      state.current++;
+      renderStep();
+    }
+
+    function previousStep(){
+      if(state.current <= 0){
+        document.getElementById("formSection").classList.remove("active");
+        document.getElementById("hero").style.display = "grid";
+        window.scrollTo({top:0,behavior:"smooth"});
+      } else {
+        state.current--;
+        renderStep();
+      }
+    }
+
+    function updateProgress(){
+      const totalQuestions = 4;
+      const questionIndex = Math.max(0, state.current);
+      const percent = Math.round((questionIndex / (steps.length - 1)) * 100);
+
+      const text = state.current === 0 ? "Dados iniciais" : `${state.current} de ${totalQuestions}`;
+      document.getElementById("progressText").textContent = text;
+      document.getElementById("progressPercent").textContent = `${percent}%`;
+      document.getElementById("progressBar").style.width = `${percent}%`;
+    }
+
+    async function finish(){
+      const focus = getRecommendedFocus();
+      const resumo = buildSummary(focus);
+
+      const payload = {
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        created_at: new Date().toISOString(),
+        empresa: state.data.empresa || "Não informado",
+        responsavel: state.data.responsavel || "Não informado",
+        whatsapp: state.data.whatsapp || "Não informado",
+        experiencia_desejada: state.data.experienciaDesejada,
+        falhas: state.data.falhas,
+        atendimento_atual: state.data.atendimentoAtual,
+        habilidade: state.data.habilidade,
+        habilidade_outro: state.data.habilidadeOutro,
+        observacao: state.data.observacao,
+        foco_recomendado: focus.title,
+        resumo
+      };
+
+      state.lastPayload = payload;
+      saveLocal(payload);
+      await saveRemote(payload);
+
+      document.getElementById("formSection").classList.remove("active");
+      document.getElementById("resultSection").classList.add("active");
+      renderResult(payload, focus);
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    function getRecommendedFocus(){
+      const habilidade = state.data.habilidade === "Outra habilidade" ? state.data.habilidadeOutro : state.data.habilidade;
+      const falhas = state.data.falhas.join(" | ").toLowerCase();
+      const atendimentoAtual = state.data.atendimentoAtual.toLowerCase();
+      const experiencia = state.data.experienciaDesejada.toLowerCase();
+
+      if(habilidade){
+        return {
+          title: habilidade,
+          text: "A habilidade escolhida pela dona da empresa deve ser o eixo do primeiro encontro. O treinamento precisa terminar com simulação prática dessa competência."
+        };
+      }
+
+      if(falhas.includes("whatsapp") || atendimentoAtual.includes("whatsapp")){
+        return {
+          title: "Atendimento memorável pelo WhatsApp",
+          text: "O foco deve ser transformar respostas frias em conversas com acolhimento, diagnóstico, orientação, fechamento e pós-venda."
+        };
+      }
+
+      if(falhas.includes("diagnóstico") || atendimentoAtual.includes("aprofunda")){
+        return {
+          title: "Perguntas certas antes da indicação",
+          text: "A equipe precisa aprender a ouvir, investigar necessidade e indicar produto com clareza, sem parecer que está empurrando."
+        };
+      }
+
+      if(falhas.includes("valor") || atendimentoAtual.includes("explica valor")){
+        return {
+          title: "Apresentação de valor sem depender de desconto",
+          text: "O treinamento deve ensinar a transformar característica em benefício percebido, justificando preço com segurança."
+        };
+      }
+
+      if(falhas.includes("pós-venda") || experiencia.includes("voltar")){
+        return {
+          title: "Pós-venda e recompra",
+          text: "O foco deve ser criar rotina de acompanhamento, retorno e relacionamento para a cliente lembrar da empresa depois da compra."
+        };
+      }
+
+      return {
+        title: "Atendimento consultivo e memorável",
+        text: "A equipe precisa aprender a receber, escutar, diagnosticar, orientar e fechar com naturalidade, criando uma experiência que fique na memória."
+      };
+    }
+
+    function buildSummary(focus){
+      const habilidade = state.data.habilidade === "Outra habilidade" ? state.data.habilidadeOutro : state.data.habilidade;
+
+      return [
+        `Empresa: ${state.data.empresa || "Não informado"}`,
+        `Responsável: ${state.data.responsavel || "Não informado"}`,
+        `WhatsApp: ${state.data.whatsapp || "Não informado"}`,
+        `Experiência desejada: ${state.data.experienciaDesejada}`,
+        `Falhas percebidas: ${state.data.falhas.join(", ")}`,
+        `Atendimento atual: ${state.data.atendimentoAtual}`,
+        `Habilidade desejada: ${habilidade || "Não informado"}`,
+        `Foco recomendado: ${focus.title}`,
+        `Observação: ${state.data.observacao || "Nenhuma"}`
+      ].join("\n");
+    }
+
+    function renderResult(payload, focus){
+      document.getElementById("resultTitle").textContent = "Diagnóstico registrado";
+      document.getElementById("resultIntro").innerHTML = `
+        A resposta de <strong>${escapeHtml(payload.responsavel)}</strong> foi salva no navegador e já está pronta para a treinadora analisar.
+      `;
+
+      document.getElementById("summaryBox").innerHTML = payload.resumo
+        .split("\n")
+        .map(line => `<div>${escapeHtml(line)}</div>`)
+        .join("");
+
+      document.getElementById("chipsBox").innerHTML = `
+        <span class="chip">${escapeHtml(payload.experiencia_desejada)}</span>
+        ${payload.falhas.map(item => `<span class="chip">${escapeHtml(item)}</span>`).join("")}
+      `;
+
+      document.getElementById("trainingFocusTitle").textContent = focus.title || "Foco recomendado";
+      document.getElementById("trainingFocusText").textContent = focus.text;
+      renderAdminTable();
+    }
+
+    function saveLocal(payload){
+      const list = getLocalResponses();
+      list.unshift(payload);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    async function saveRemote(payload){
+      if(!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+
+      try{
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/diagnosticos_atendimento_memoravel`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if(!response.ok){
+          console.warn("Falha ao salvar no Supabase:", await response.text());
+        }
+      } catch(error){
+        console.warn("Erro no salvamento remoto:", error);
+      }
+    }
+
+    function getLocalResponses(){
+      try{
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch{
+        return [];
+      }
+    }
+
+    function openAdmin(){
+      document.getElementById("hero").style.display = "none";
+      document.getElementById("formSection").classList.remove("active");
+      document.getElementById("resultSection").classList.add("active");
+      document.getElementById("adminPanel").classList.add("active");
+
+      if(!state.lastPayload){
+        document.getElementById("resultTitle").textContent = "Área da treinadora";
+        document.getElementById("resultIntro").textContent = "Aqui ficam as respostas salvas neste navegador.";
+        document.getElementById("summaryBox").innerHTML = "Nenhum diagnóstico selecionado. Veja a tabela abaixo.";
+        document.getElementById("chipsBox").innerHTML = "";
+        document.getElementById("trainingFocusTitle").textContent = "Como as respostas ficam salvas?";
+        document.getElementById("trainingFocusText").textContent = "Neste protótipo, as respostas ficam no navegador. Para a treinadora receber respostas de várias empresas em tempo real, conecte a página a Supabase, Google Sheets, Airtable ou webhook.";
+      }
+
+      renderAdminTable();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    function renderAdminTable(){
+      const tbody = document.getElementById("responsesTable");
+      const list = getLocalResponses();
+
+      if(!list.length){
+        tbody.innerHTML = `<tr><td colspan="9">Nenhuma resposta salva ainda.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(item => `
+        <tr>
+          <td>${formatDate(item.created_at)}</td>
+          <td>${escapeHtml(item.empresa)}</td>
+          <td>${escapeHtml(item.responsavel)}</td>
+          <td>${escapeHtml(item.whatsapp)}</td>
+          <td>${escapeHtml(item.experiencia_desejada)}</td>
+          <td>${escapeHtml((item.falhas || []).join(", "))}</td>
+          <td>${escapeHtml(item.atendimento_atual)}</td>
+          <td>${escapeHtml(item.habilidade === "Outra habilidade" ? item.habilidade_outro : item.habilidade)}</td>
+          <td>${escapeHtml(item.observacao || "")}</td>
+        </tr>
+      `).join("");
+    }
+
+    function sendWhatsApp(){
+      const payload = state.lastPayload;
+      if(!payload) return;
+      const text = encodeURIComponent(payload.resumo);
+      const number = TRAINER_WHATSAPP.replace(/\D/g,"");
+
+      if(number && number !== "55"){
+        window.open(`https://wa.me/${number}?text=${text}`, "_blank");
+      } else {
+        window.open(`https://wa.me/?text=${text}`, "_blank");
+      }
+    }
+
+    async function copySummary(){
+      if(!state.lastPayload) return;
+      await navigator.clipboard.writeText(state.lastPayload.resumo);
+      alert("Resumo copiado.");
+    }
+
+    function downloadJSON(){
+      if(!state.lastPayload) return;
+      downloadFile("diagnostico-atendimento-memoravel.json", JSON.stringify(state.lastPayload, null, 2), "application/json");
+    }
+
+    function exportAllJSON(){
+      const list = getLocalResponses();
+      downloadFile("diagnosticos-atendimento-memoravel.json", JSON.stringify(list, null, 2), "application/json");
+    }
+
+    function exportCSV(){
+      const list = getLocalResponses();
+      const headers = ["data","empresa","responsavel","whatsapp","experiencia_desejada","falhas","atendimento_atual","habilidade","habilidade_outro","observacao","foco_recomendado"];
+      const rows = list.map(item => headers.map(key => {
+        const value = Array.isArray(item[key]) ? item[key].join(" | ") : (item[key] ?? "");
+        return `"${String(value).replace(/"/g,'""')}"`;
+      }).join(","));
+
+      const csv = [headers.join(","), ...rows].join("\n");
+      downloadFile("diagnosticos-atendimento-memoravel.csv", csv, "text/csv;charset=utf-8");
+    }
+
+    function downloadFile(filename, content, mime){
+      const blob = new Blob([content], { type:mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearLocalResponses(){
+      if(!confirm("Tem certeza que deseja apagar as respostas salvas neste navegador?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      renderAdminTable();
+    }
+
+    function restart(){
+      state.current = 0;
+      state.data = {
+        empresa: "",
+        responsavel: "",
+        whatsapp: "",
+        experienciaDesejada: "",
+        falhas: [],
+        atendimentoAtual: "",
+        habilidade: "",
+        habilidadeOutro: "",
+        observacao: ""
+      };
+      state.lastPayload = null;
+      document.getElementById("resultSection").classList.remove("active");
+      document.getElementById("adminPanel").classList.remove("active");
+      startForm();
+    }
+
+    function formatDate(value){
+      if(!value) return "";
+      return new Date(value).toLocaleString("pt-BR");
+    }
+
+    function escapeHtml(value){
+      return String(value ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+  </script>
+</body>
+</html>
